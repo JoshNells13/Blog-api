@@ -1,0 +1,25 @@
+meta {
+  name: Login User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "budi@example.com",
+    "password": "password123"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && body.data && body.data.token) {
+    bru.setEnvVar("user_token", body.data.token);
+  }
+}

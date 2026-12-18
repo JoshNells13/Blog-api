@@ -1,0 +1,22 @@
+meta {
+  name: Create Category (Admin)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "name": "Golang",
+    "description": "Artikel pemrograman Golang dan ekosistem backend"
+  }
+}

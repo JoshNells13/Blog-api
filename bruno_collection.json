@@ -1,0 +1,767 @@
+{
+  "name": "Blog Management API",
+  "version": "1",
+  "uid": "BlogMgmtApiColl000001",
+  "activeEnvironmentUid": "BlogMgmtEnvLocal00001",
+  "items": [
+    {
+      "uid": "BlogMgmtHealthReq0001",
+      "name": "Health Check",
+      "type": "http-request",
+      "seq": 1,
+      "request": {
+        "url": "{{base_url}}/health",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "BlogMgmtFolderAuth001",
+      "name": "1. Authentication",
+      "type": "folder",
+      "seq": 2,
+      "root": {
+        "meta": {
+          "name": "1. Authentication",
+          "seq": 2
+        },
+        "request": {
+          "auth": {
+            "mode": "none"
+          },
+          "headers": [],
+          "script": {
+            "req": null,
+            "res": null
+          },
+          "vars": {
+            "req": [],
+            "res": []
+          },
+          "tests": ""
+        },
+        "docs": ""
+      },
+      "items": [
+        {
+          "uid": "BlogMgmtAuthReg000001",
+          "name": "Register User",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{base_url}}/auth/register",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrAuthReg001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"password123\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtAuthLogUsr001",
+          "name": "Login User",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{base_url}}/auth/login",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrLogUsr0001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"password123\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": "const body = res.getBody();\nif (res.getStatus() === 200 && body && body.data && body.data.token) {\n  bru.setEnvVar(\"user_token\", body.data.token);\n}"
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtAuthLogAdm001",
+          "name": "Login Admin",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{base_url}}/auth/login",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrLogAdm0001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin12345\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": "const body = res.getBody();\nif (res.getStatus() === 200 && body && body.data && body.data.token) {\n  bru.setEnvVar(\"admin_token\", body.data.token);\n}"
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtAuthProfMe001",
+          "name": "Get Profile (Me)",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "{{base_url}}/auth/me",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{user_token}}"
+              }
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ]
+    },
+    {
+      "uid": "BlogMgmtFolderCat0001",
+      "name": "2. Categories",
+      "type": "folder",
+      "seq": 3,
+      "root": {
+        "meta": {
+          "name": "2. Categories",
+          "seq": 3
+        },
+        "request": {
+          "auth": {
+            "mode": "none"
+          },
+          "headers": [],
+          "script": {
+            "req": null,
+            "res": null
+          },
+          "vars": {
+            "req": [],
+            "res": []
+          },
+          "tests": ""
+        },
+        "docs": ""
+      },
+      "items": [
+        {
+          "uid": "BlogMgmtCatList000001",
+          "name": "List Categories",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{base_url}}/categories",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtCatDetail0001",
+          "name": "Get Category Detail",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{base_url}}/categories/1",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtCatCreate0001",
+          "name": "Create Category (Admin)",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{base_url}}/categories",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrCatCrt0001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{admin_token}}"
+              }
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"name\": \"Golang\",\n  \"description\": \"Artikel pemrograman Golang dan ekosistem backend\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtCatUpdate0001",
+          "name": "Update Category (Admin)",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "{{base_url}}/categories/1",
+            "method": "PUT",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrCatUpd0001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{admin_token}}"
+              }
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"name\": \"Golang & Gin\",\n  \"description\": \"Pengembangan backend REST API dengan Golang dan Gin\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtCatDelete0001",
+          "name": "Delete Category (Admin)",
+          "type": "http-request",
+          "seq": 5,
+          "request": {
+            "url": "{{base_url}}/categories/1",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{admin_token}}"
+              }
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ]
+    },
+    {
+      "uid": "BlogMgmtFolderPost001",
+      "name": "3. Posts",
+      "type": "folder",
+      "seq": 4,
+      "root": {
+        "meta": {
+          "name": "3. Posts",
+          "seq": 4
+        },
+        "request": {
+          "auth": {
+            "mode": "none"
+          },
+          "headers": [],
+          "script": {
+            "req": null,
+            "res": null
+          },
+          "vars": {
+            "req": [],
+            "res": []
+          },
+          "tests": ""
+        },
+        "docs": ""
+      },
+      "items": [
+        {
+          "uid": "BlogMgmtPostList00001",
+          "name": "List Posts",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{base_url}}/posts?page=1&limit=10&status=published",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "uid": "BlogMgmtPrmPostPg0001",
+                "name": "page",
+                "value": "1",
+                "description": "Nomor halaman",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "uid": "BlogMgmtPrmPostLm0001",
+                "name": "limit",
+                "value": "10",
+                "description": "Jumlah artikel per halaman",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "uid": "BlogMgmtPrmPostSt0001",
+                "name": "status",
+                "value": "published",
+                "description": "Filter status (published / draft)",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "uid": "BlogMgmtPrmPostSr0001",
+                "name": "search",
+                "value": "golang",
+                "description": "Pencarian judul artikel",
+                "type": "query",
+                "enabled": false
+              },
+              {
+                "uid": "BlogMgmtPrmPostCt0001",
+                "name": "category_id",
+                "value": "1",
+                "description": "Filter ID kategori",
+                "type": "query",
+                "enabled": false
+              }
+            ],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtPostDetail001",
+          "name": "Get Post Detail",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{base_url}}/posts/1",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "auth": {
+              "mode": "none"
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtPostCreate001",
+          "name": "Create Post",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{base_url}}/posts",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrPostCr0001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{user_token}}"
+              }
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"title\": \"Belajar Golang Gin dan GORM\",\n  \"content\": \"Ini adalah konten lengkap artikel blog mengenai pembuatan REST API dengan Gin dan GORM.\",\n  \"category_id\": 1,\n  \"status\": \"published\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtPostUpdate001",
+          "name": "Update Post",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "{{base_url}}/posts/1",
+            "method": "PUT",
+            "headers": [
+              {
+                "uid": "BlogMgmtHdrPostUp0001",
+                "name": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{user_token}}"
+              }
+            },
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"title\": \"Belajar Golang Gin dan GORM (Updated)\",\n  \"content\": \"Konten artikel telah diperbarui.\",\n  \"status\": \"published\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "BlogMgmtPostDelete001",
+          "name": "Delete Post",
+          "type": "http-request",
+          "seq": 5,
+          "request": {
+            "url": "{{base_url}}/posts/1",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{user_token}}"
+              }
+            },
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "script": {
+              "req": null,
+              "res": null
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "uid": "BlogMgmtEnvLocal00001",
+      "name": "Local",
+      "variables": [
+        {
+          "uid": "BlogMgmtEnvVarUrl0001",
+          "name": "base_url",
+          "value": "http://localhost:8081/api/v1",
+          "type": "text",
+          "enabled": true,
+          "secret": false
+        },
+        {
+          "uid": "BlogMgmtEnvVarUsr0001",
+          "name": "user_token",
+          "value": "",
+          "type": "text",
+          "enabled": true,
+          "secret": false
+        },
+        {
+          "uid": "BlogMgmtEnvVarAdm0001",
+          "name": "admin_token",
+          "value": "",
+          "type": "text",
+          "enabled": true,
+          "secret": false
+        }
+      ]
+    }
+  ],
+  "brunoConfig": {
+    "version": "1",
+    "name": "Blog Management API",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+meta {
+  name: List Posts
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/posts?page=1&limit=10&status=published
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 10
+  status: published
+  ~search: golang
+  ~category_id: 1
+}

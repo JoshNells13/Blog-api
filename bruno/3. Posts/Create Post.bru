@@ -1,0 +1,24 @@
+meta {
+  name: Create Post
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/posts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+body:json {
+  {
+    "title": "Belajar Golang Gin dan GORM",
+    "content": "Ini adalah konten lengkap artikel blog mengenai pembuatan REST API dengan Gin dan GORM.",
+    "category_id": 1,
+    "status": "published"
+  }
+}

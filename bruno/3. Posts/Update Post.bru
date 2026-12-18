@@ -1,0 +1,23 @@
+meta {
+  name: Update Post
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/posts/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+body:json {
+  {
+    "title": "Belajar Golang Gin dan GORM (Updated)",
+    "content": "Konten artikel telah diperbarui.",
+    "status": "published"
+  }
+}
