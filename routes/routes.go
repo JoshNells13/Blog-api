@@ -32,7 +32,7 @@ func SetupRouter() *gin.Engine {
 		{
 			auth.POST("/register", controllers.Register)
 			auth.POST("/login", controllers.Login)
-			auth.GET("/me", middleware.AuthMiddleware(), controllers.GetProfile)
+
 		}
 
 		posts := api.Group("/posts")
@@ -56,6 +56,13 @@ func SetupRouter() *gin.Engine {
 				adminCategories.PUT("/:id", controllers.UpdateCategory)
 				adminCategories.DELETE("/:id", controllers.DeleteCategory)
 			}
+		}
+
+		users := api.Group("/users")
+		{
+			users.GET("/", middleware.AuthMiddleware(), controllers.GetUsers)
+			users.GET("/me", middleware.AuthMiddleware(), controllers.GetProfile)
+			users.GET("/:id", middleware.AuthMiddleware(), controllers.GetUserById)
 		}
 	}
 
